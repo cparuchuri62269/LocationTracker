@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="LocationTracker.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+    BackgroundColor="#F4F7F8"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="0"
+              HeightRequest="62"
+              Padding="18,0"
+              BackgroundColor="#5128CC"
+              ColumnDefinitions="*,Auto">
+            <Label Text="MainView"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center" />
+            <Label Grid.Column="1"
+                   Text="●"
+                   FontSize="14"
+                   TextColor="#D8CEFF"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <maps:Map x:Name="HeatMap"
+                      MapType="Street"
+                      IsShowingUser="False" />
+
+            <Border Margin="12"
+                    Padding="11,8"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Start"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    BackgroundColor="#F8FFFFFF"
+                    InputTransparent="True">
+                <HorizontalStackLayout Spacing="8">
+                    <Ellipse WidthRequest="9"
+                             HeightRequest="9"
+                             Fill="#2563EB"
+                             VerticalOptions="Center" />
+                    <Label x:Name="MapStatusLabel"
+                           Text="HEATMAP · LAST 30 DAYS"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           CharacterSpacing="0.5"
+                           TextColor="#24383D"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <Button Text="Locate me"
+                    Clicked="OnLocateClicked"
+                    HorizontalOptions="End"
+                    VerticalOptions="End"
+                    Margin="12"
+                    Padding="14,10"
+                    CornerRadius="16"
+                    BackgroundColor="White"
+                    TextColor="#172A33"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    SemanticProperties.Hint="Center the map on your current location" />
+        </Grid>
+
+        <Grid Grid.Row="2"
+              Padding="14,10"
+              BackgroundColor="White"
+              RowDefinitions="Auto,Auto"
+              RowSpacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label x:Name="LastLocationLabel"
+                       Text="No locations saved yet"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#172A33"
+                       VerticalOptions="Center"
+                       LineBreakMode="TailTruncation" />
+                <Label x:Name="TrackingStatusLabel"
+                       Grid.Column="1"
+                       Text="PAUSED"
+                       FontSize="10"
+                       FontAttributes="Bold"
+                       TextColor="#75868A"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                <Label Text="TODAY"
+                       FontSize="9"
+                       FontAttributes="Bold"
+                       TextColor="#75868A"
+                       VerticalOptions="Center" />
+                <Label x:Name="TodayCountLabel"
+                       Grid.Column="1"
+                       Text="0 saved"
+                       FontSize="11"
+                       FontAttributes="Bold"
+                       TextColor="#172A33"
+                       VerticalOptions="Center" />
+                <Button x:Name="TrackButton"
+                        Grid.Column="2"
+                        Text="Start tracking"
+                        Clicked="OnTrackClicked"
+                        CornerRadius="12"
+                        Padding="9,9"
+                        BackgroundColor="#5128CC"
+                        TextColor="White"
+                        FontSize="11"
+                        FontAttributes="Bold" />
+                <Button Grid.Column="3"
+                        Text="Save location"
+                        Clicked="OnSaveLocationClicked"
+                        CornerRadius="12"
+                        Padding="9,9"
+                        BackgroundColor="#EEE9FF"
+                        TextColor="#5128CC"
+                        FontSize="11"
+                        FontAttributes="Bold" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
