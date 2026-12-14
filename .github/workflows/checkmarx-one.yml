@@ -38,14 +38,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Report missing Checkmarx credentials
-        if: ${{ secrets.CX_CLIENT_ID == '' || secrets.CX_CLIENT_SECRET == '' || secrets.CX_TENANT == '' }}
+      - name: Check Checkmarx credentials
+        id: checkmarx_credentials
+        env:
+          CX_CLIENT_ID: ${{ secrets.CX_CLIENT_ID }}
+          CX_CLIENT_SECRET: ${{ secrets.CX_CLIENT_SECRET }}
+          CX_TENANT: ${{ secrets.CX_TENANT }}
         run: |
-          echo "Checkmarx scan skipped: configure CX_CLIENT_ID, CX_CLIENT_SECRET, and CX_TENANT repository secrets."
-          echo "Checkmarx scan skipped: configure \`CX_CLIENT_ID\`, \`CX_CLIENT_SECRET\`, and \`CX_TENANT\` repository secrets." >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$CX_CLIENT_ID" ] && [ -n "$CX_CLIENT_SECRET" ] && [ -n "$CX_TENANT" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Checkmarx scan skipped: configure CX_CLIENT_ID, CX_CLIENT_SECRET, and CX_TENANT repository secrets."
+            echo "Checkmarx scan skipped: configure \`CX_CLIENT_ID\`, \`CX_CLIENT_SECRET\`, and \`CX_TENANT\` repository secrets." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Checkmarx One scan
-        if: ${{ secrets.CX_CLIENT_ID != '' && secrets.CX_CLIENT_SECRET != '' && secrets.CX_TENANT != '' }}
+        if: ${{ steps.checkmarx_credentials.outputs.configured == 'true' }}
         uses: checkmarx/ast-github-action@8e887bb93dacc44e0f5b64ee2b06d5815f89d4fc
         with:
           base_uri: ${{ secrets.CX_BASE_URI || 'https://ast.checkmarx.net' }}
@@ -57,7 +66,7 @@ jobs:
           additional_params: --report-format sarif --output-path .
 
       - name: Upload SARIF file
-        if: ${{ secrets.CX_CLIENT_ID != '' && secrets.CX_CLIENT_SECRET != '' && secrets.CX_TENANT != '' && hashFiles('cx_result.sarif') != '' }}
+        if: ${{ steps.checkmarx_credentials.outputs.configured == 'true' && hashFiles('cx_result.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: cx_result.sarif
