@@ -19,6 +19,17 @@ dotnet workload install maui
 dotnet build LocationTracker.csproj -f net11.0-android
 ```
 
+## Security scans
+
+The Checkmarx workflow runs on pushes and pull requests to `main`. Configure these repository Actions secrets before enabling an actual scan:
+
+- `CX_CLIENT_ID`
+- `CX_CLIENT_SECRET`
+- `CX_TENANT`
+- `CX_BASE_URI` (optional; defaults to `https://ast.checkmarx.net`)
+
+The CodeQL workflow provides SAST analysis and requires no third-party secrets.
+
 Android's native Maps SDK requires a Google Maps API key. Create one in Google Cloud and enable the Maps SDK for Android. Store the key in an untracked `Directory.Build.user.props` file at the project root:
 
 ```xml
